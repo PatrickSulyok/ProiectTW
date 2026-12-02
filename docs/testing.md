@@ -39,5 +39,3 @@ Teste omise: 0
 - Pentru persistență este necesar ca PostgreSQL să ruleze și variabilele din `.env` să corespundă instanței locale.
 - Dacă portul 5432 sau 3000 este ocupat, configurația locală trebuie ajustată.
 - Testele automate unitare nu substituie testarea operațiilor reale cu baza de date.
-
-După rulare se pot înlocui valorile „De verificat local” cu rezultatele obținute și se pot adăuga capturi de ecran relevante.
