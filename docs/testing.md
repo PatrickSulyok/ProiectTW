@@ -9,11 +9,14 @@
 
 ## Teste automate
 
-Comandă: `npm test`.
+Mediu de testare: Node.js v26.13.0
 
-Testele din `test/validation.test.js` verifică titlul, prioritatea, data calendaristică, identificatorii și modificarea fără câmpuri. Ele rulează independent de PostgreSQL.
+Comanda: npm test
 
-**Rezultatele testelor automate în mediul de pregătire (Node.js 22):** 6 teste executate, 6 trecute, 0 eșuate. Se recomandă repetarea testelor și pe calculatorul de prezentare.
+Teste executate: 6
+Teste trecute: 6
+Teste eșuate: 0
+Teste omise: 0
 
 ## Scenarii manuale end-to-end
 
