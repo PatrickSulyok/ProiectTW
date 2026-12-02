@@ -1,75 +1,100 @@
-# ProiectTW
+# DailyHub – Prototip funcțional
 
-DailyHub - Aplicație web pentru organizarea activităților cotidiene
+Prototip pentru **Tehnologii Web**, limitat la modulul de **gestionare a taskurilor personale**. Utilizatorul poate crea, consulta, edita, finaliza/redeschide și șterge taskuri. Modificările sunt stocate în PostgreSQL și persistă după reîncărcarea paginii.
 
-DESCRIEREA PROIECTULUI
+## Tehnologii
 
-DailyHub este o aplicație web destinată organizării activităților personale și colaborative într-un singur loc.
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** Node.js, Express.js (API REST)
+- **Persistență:** PostgreSQL (biblioteca `pg`)
 
-Aplicația permite utilizatorilor să își gestioneze sarcinile, evenimentele și rezervările personale, dar și să colaboreze cu alte persoane prin intermediul unor spații de lucru comune, numite Workspace-uri.
+## Instalare și rulare în VS Code
 
-PROBLEMA IDENTIFICATĂ
+**Necesare:** Node.js 20+ și PostgreSQL 16+ (sau Docker Desktop pentru pornirea PostgreSQL).
 
-Organizarea activităților cotidiene presupune adesea utilizarea mai multor aplicații pentru sarcini, calendar, notițe și liste.
+1. Deschideți folderul `DailyHub-Demo` în VS Code și apoi **Terminal → New Terminal**.
+2. În terminal, rulați:
 
-Această fragmentare îngreunează urmărirea activităților și colaborarea dintre utilizatori.
+   ```bash
+   npm install
+   ```
 
-DailyHub urmărește centralizarea acestor funcționalități într-o singură aplicație.
+3. Copiați configurația:
 
-OBIECTIVELE PROIECTULUI
+   ```bash
+   cp .env.example .env
+   ```
 
-- Centralizarea activităților personale într-o interfață accesibilă.
-- Organizarea sarcinilor și evenimentelor într-un mod structurat.
-- Facilitarea colaborării prin Workspace-uri.
-- Permiterea partajării sarcinilor, notițelor și listelor.
-- Separarea informațiilor personale de cele colaborative.
+4. Porniți baza de date folosind **una** dintre metodele de mai jos:
 
-UTILIZATORII VIZAȚI
+   - **Docker Desktop instalat și pornit** (varianta recomandată):
 
-Aplicația se adresează studenților, persoanelor care doresc să își organizeze activitățile zilnice și grupurilor mici care au nevoie de instrumente de colaborare.
+     ```bash
+     docker compose up -d
+     ```
 
-ECHIPA ȘI RESPONSABILITĂȚILE
+   - **PostgreSQL instalat local:** creați utilizatorul `dailyhub` cu parola `dailyhub_local` și baza de date `dailyhub_db`, apoi asigurați-vă că serviciul rulează pe portul 5432. Dacă folosiți alt cont sau alt port, modificați `.env`.
 
-Proiectul este realizat de o echipă formată din doi membri.
+5. Inițializați schema și porniți serverul:
 
-Membrul 1: Sulyok Patrick
-Responsabilități: autentificare, sarcini personale, calendar personal, frontend și backend pentru modulele atribuite.
+   ```bash
+   npm run db:init
+   npm start
+   ```
 
-Membrul 2: Paraianu Ariana
-Responsabilități: Workspace-uri, invitații, sarcini colaborative, notițe și liste comune, frontend și backend pentru modulele atribuite.
+6. Deschideți **http://localhost:3000**. Pentru oprire, `Control + C` în terminal.
 
-Ambii membri contribuie la documentație, integrare și testare.
+La prima pornire, lista taskurilor este goală. Adăugați un task din butonul **Task nou**. `db:init` poate fi rulat din nou fără să șteargă taskurile existente.
 
-FUNCȚIONALITĂȚILE PRINCIPALE
+**Important:** doar deschiderea proiectului în VS Code nu pornește automat serverul sau baza de date. Nu încărcați pe GitHub fișierul `.env` și folderul `node_modules` (sunt excluse în `.gitignore`). Configurația din `.env.example` este destinată exclusiv dezvoltării locale.
 
-- Înregistrare și autentificare.
-- Dashboard pentru activitățile personale.
-- Crearea, modificarea și ștergerea sarcinilor personale.
-- Gestionarea evenimentelor și rezervărilor personale.
-- Crearea și administrarea Workspace-urilor.
-- Invitarea utilizatorilor înregistrați în Workspace-uri.
-- Acceptarea și refuzarea invitațiilor.
-- Gestionarea sarcinilor colaborative.
-- Crearea și editarea notițelor comune.
-- Gestionarea listelor colaborative.
+## Funcționalități implementate
 
-TEHNOLOGII UTILIZATE
+- Afișarea listei și a numărului de taskuri în lucru/finalizate.
+- Crearea taskurilor (titlu obligatoriu, descriere, prioritate, termen-limită opțional).
+- Editarea taskurilor existente.
+- Marcarea taskurilor ca finalizate sau nefinalizate.
+- Ștergerea taskurilor, după confirmare.
+- Validarea datelor pe server și afișarea erorilor în interfață.
+- Persistența reală a datelor în PostgreSQL.
 
-Frontend: HTML5, CSS3, JavaScript.
-Backend: Node.js, Express.js.
-Baza de date: PostgreSQL.
-Versionare și colaborare: Git și GitHub.
+Nu sunt implementate autentificarea, workspace-urile, invitațiile sau calendarul; acestea rămân planificate în documentele inițiale ale proiectului.
 
-DOCUMENTAȚIA PROIECTULUI
+## Flux demonstrabil end-to-end
 
-[Cerințele aplicației](docs/requirements.md)
+1. Accesați `http://localhost:3000`.
+2. Apăsați **Task nou**, introduceți titlul „Pregătire prezentare” și salvați.
+3. Frontend-ul trimite `POST /api/tasks`; Express validează și inserează în tabelul PostgreSQL `tasks`.
+4. Frontend-ul solicită `GET /api/tasks` și afișează noul task.
+5. Modificați prioritatea sau bifați finalizarea: frontend-ul trimite `PATCH /api/tasks/:id`.
+6. Reîncărcați pagina: datele rămân salvate în baza de date.
+7. Pentru ștergere, apăsați **Șterge**; serverul execută `DELETE /api/tasks/:id`.
 
-[Scenarii de utilizare](docs/use-cases.md)
+## API REST
 
-[Wireframes și navigare](docs/wireframes/README.md)
+| Metodă | Rută | Acțiune |
+|---|---|---|
+| `GET` | `/api/tasks` | Listarea taskurilor, HTTP 200 |
+| `POST` | `/api/tasks` | Crearea unui task, HTTP 201 |
+| `PATCH` | `/api/tasks/:id` | Modificarea unui task, HTTP 200 |
+| `DELETE` | `/api/tasks/:id` | Ștergerea unui task, HTTP 204 |
 
-[Arhitectura aplicației](docs/architecture.md)
+Erori tratate: date invalide (400), task inexistent (404), JSON invalid (400), cerere prea mare (413), indisponibilitatea bazei de date (503).
 
-[Modelul de date și serviciile API](docs/data-model.md)
+## Testare
 
-[Planul de implementare](docs/implementation-plan.md)
+Rulați testele de validare cu:
+
+```bash
+npm test
+```
+
+Pentru verificarea funcțională completă, trebuie să fie pornite și PostgreSQL și serverul Express. Scenariile, datele de probă și limitările sunt descrise în [docs/testing.md](docs/testing.md).
+
+## Documentație
+
+- [Arhitectura implementată](docs/architecture.md)
+- [Modelul de date și persistența](docs/data-model.md)
+- [Scenarii și rezultate de testare](docs/testing.md)
+
+Proiectul este un prototip redus al aplicației DailyHub documentate inițial în repository-ul `ProiectTW`.

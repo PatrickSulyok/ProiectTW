@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DailyHub — Taskuri personale</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">D</div><div><strong>DailyHub</strong><small>PERSONAL SPACE</small></div></div>
+      <div class="side-label">SPAȚIUL MEU</div>
+      <div class="nav-active"><span>▦</span> Taskurile mele</div>
+      <div class="side-bottom">Prototip funcțional<br><span>Tehnologii Web · MVP</span></div>
+    </aside>
+    <main class="content">
+      <div class="eyebrow">ORGANIZARE PERSONALĂ <span class="dot">●</span> DAILYHUB</div>
+      <header class="top">
+        <div><h1>Taskurile mele<span class="accent">.</span></h1><p>Un loc simplu pentru tot ce ai de făcut.</p></div>
+        <button id="newTask" class="primary"><span>＋</span> Task nou</button>
+      </header>
+      <section class="metrics" aria-label="Statistici taskuri">
+        <div class="metric"><div class="metric-label">TOTAL TASKURI</div><div id="countAll" class="metric-value">—</div><div class="metric-foot">În spațiul tău</div></div>
+        <div class="metric"><div class="metric-label">ÎN LUCRU</div><div id="countOpen" class="metric-value">—</div><div class="metric-foot">Rămase de finalizat</div></div>
+        <div class="metric"><div class="metric-label">FINALIZATE</div><div id="countDone" class="metric-value">—</div><div class="metric-foot">Taskuri completate</div></div>
+      </section>
+      <section class="section">
+        <div class="section-top"><div><h2>Lista de taskuri</h2><p>Creează, actualizează și organizează activitățile.</p></div><span class="tag">POSTGRESQL</span></div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="taskList" class="task-list"><div class="empty">Se încarcă taskurile…</div></div>
+      </section>
+      <footer>DailyHub <span>·</span> Prototip – gestionarea taskurilor personale</footer>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="taskForm" novalidate>
+      <div class="dialog-header"><div><div class="eyebrow">DAILYHUB</div><h2 id="formTitle">Task nou</h2></div><button id="closeDialog" type="button" class="close" aria-label="Închide">×</button></div>
+      <label for="title">Titlu <span class="required">*</span></label>
+      <input id="title" name="title" maxlength="200" placeholder="Ex: Finalizează prezentarea" required>
+      <label for="description">Descriere (opțional)</label>
+      <textarea id="description" name="description" rows="3" maxlength="2000" placeholder="Detalii despre task…"></textarea>
+      <div class="form-grid"><div><label for="priority">Prioritate</label><select id="priority" name="priority"><option value="low">Scăzută</option><option value="medium" selected>Medie</option><option value="high">Ridicată</option></select></div><div><label for="due_date">Termen-limită</label><input id="due_date" name="due_date" type="date"></div></div>
+      <div id="formError" role="alert" class="form-error"></div>
+      <div class="dialog-actions"><button type="button" id="cancel" class="ghost">Anulează</button><button type="submit" id="save" class="primary">Salvează taskul</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

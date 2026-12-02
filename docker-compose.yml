@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dailyhub_db
+      POSTGRES_USER: dailyhub
+      POSTGRES_PASSWORD: dailyhub_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - dailyhub_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dailyhub -d dailyhub_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  dailyhub_pg_data:
