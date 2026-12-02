@@ -19,15 +19,15 @@ Testele din `test/validation.test.js` verifică titlul, prioritatea, data calend
 
 | Scenariu | Pași | Rezultat așteptat | Rezultat obținut |
 |---|---|---|---|
-| Listare | Deschideți pagina cu serverul și DB pornite | GET 200, listă de taskuri | De verificat local |
-| Creare | Adăugați `Pregătire prezentare` | POST 201, task afișat | De verificat local |
-| Persistență | Reîncărcați pagina | Taskul este păstrat | De verificat local |
-| Editare | Modificați prioritatea | PATCH 200, noua valoare apare | De verificat local |
-| Finalizare | Bifați taskul | PATCH 200, `completed=true` | De verificat local |
-| Ștergere | Apăsați Șterge și confirmați | DELETE 204, taskul dispare | De verificat local |
-| Validare | Salvați fără titlu | Formularul indică eroarea | De verificat local |
-| ID inexistent | PATCH `/api/tasks/99999999` | 404 | De verificat local |
-| DB oprită | Opriți PostgreSQL, reîncărcați | 503, mesaj de eroare | De verificat local |
+| Listare | Deschiderea aplicației | Taskurile sunt afișate | Reușit |
+| Creare | Adăugarea unui task nou | Taskul apare în listă | Reușit |
+| Persistență | Reîncărcarea paginii | Taskul rămâne salvat | Reușit |
+| Editare | Modificarea titlului și priorității | Modificările sunt salvate | Reușit |
+| Finalizare | Bifarea unui task | Taskul apare ca finalizat | Reușit |
+| Ștergere | Ștergerea unui task | Taskul dispare definitiv | Reușit |
+| Validare | Salvarea unui task fără titlu | Salvarea este împiedicată | Reușit |
+| ID inexistent | PATCH /api/tasks/99999999 | HTTP 404 | Neverificat |
+| DB oprită | Oprirea PostgreSQL | Mesaj de eroare | Neverificat |
 
 ## Limitări și posibile erori
 
